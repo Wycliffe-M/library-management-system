@@ -4,7 +4,7 @@ A full-stack library management system built with React and NestJS.
 
 ## Week 2 Assignment Verification
 
-All Week 2 files are committed on the `week-2` branch, inside `api/` (plus `docs/` at the repo root):
+All Week 2 files are committed on the `main` branch, inside `api/` (plus `docs/` at the repo root):
 
 ```
 library-management-system/
@@ -103,7 +103,7 @@ library-management-system/
     └── src/
         └── prisma/
             ├── prisma.module.ts
-            └── prisma.service.ts     <- extends PrismaClient, OnModuleInit
+            └── prisma.service.ts     <- extends PrismaClient, OnModuleInit, OnModuleDestroy
 ```
 
 | Requirement                                                    | File                                                                                                                                             |
@@ -134,10 +134,10 @@ npx prisma migrate dev
 npx prisma db seed
 ```
 
-Expected seed output on `main` (the Week 2 seed also creates the librarian, see Week 2 above):
+Expected seed output (Week 2 seed also creates the librarian, see Week 2 above):
 
 ```
-Seeded 4 genres and 16 books.
+Seeded 4 genres, 16 books and 1 librarian.
 ```
 
 ## Setup (API)
@@ -241,7 +241,7 @@ model Review {
 
 ### api/prisma/seed.ts
 
-[View file](https://github.com/Wycliffe-M/library-management-system/blob/week-2/api/prisma/seed.ts)
+[View file](https://github.com/Wycliffe-M/library-management-system/blob/main/api/prisma/seed.ts)
 
 ```ts
 import { PrismaClient } from "@prisma/client";
@@ -436,7 +436,7 @@ main()
 
 ### api/src/prisma/prisma.service.ts
 
-[View file](https://github.com/Wycliffe-M/library-management-system/blob/week-2/api/src/prisma/prisma.service.ts)
+[View file](https://github.com/Wycliffe-M/library-management-system/blob/main/api/src/prisma/prisma.service.ts)
 
 ```ts
 import { Injectable, OnModuleInit, OnModuleDestroy } from "@nestjs/common";
@@ -459,7 +459,7 @@ export class PrismaService
 
 ### api/.env.example
 
-[View file](https://github.com/Wycliffe-M/library-management-system/blob/week-2/api/.env.example)
+[View file](https://github.com/Wycliffe-M/library-management-system/blob/main/api/.env.example)
 
 ```
 DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/library"
@@ -471,7 +471,7 @@ SEED_LIBRARIAN_PASSWORD="change-me"
 
 ## Week 2 Files
 
-Copies of the Week 2 code. The real files are on the `week-2` branch under `api/src/`.
+The real files are on the `main` branch under `api/src/`.
 
 ### api/src/main.ts
 
