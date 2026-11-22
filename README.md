@@ -4,7 +4,7 @@ A full-stack library management system built with React and NestJS.
 
 ## Week 2 Assignment Verification
 
-All Week 2 files are committed on the `main` branch, inside `api/` (plus `docs/` at the repo root):
+All Week 2 files are committed on the `main` branch, inside `api/` (plus `docs/` at the repo root). Every file in the table below is a direct link, and the full code of each one is copied under [Week 2 Files](#week-2-files) at the bottom of this README.
 
 ```
 library-management-system/
@@ -45,19 +45,18 @@ library-management-system/
                 └── update-genre.dto.ts
 ```
 
-| #   | Requirement                                                                            | File                                                                           |
-| --- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| 1   | Full CRUD for Genre                                                                    | `api/src/genres/genres.controller.ts`, `genres.service.ts`, `genres.module.ts` |
-| 2   | class-validator decorators on every Book field                                         | `api/src/books/dto/create-book.dto.ts`                                         |
-| 3   | `GET /books` reads `genreId`, `search`, `page`, `limit`; POST/PATCH/DELETE guarded     | `api/src/books/books.controller.ts`                                            |
-| 4   | Filter, search and pagination (`skip`/`take`)                                          | `api/src/books/books.service.ts`                                               |
-| 5   | `POST /auth/register` and `POST /auth/login`, passwords hashed with bcrypt             | `api/src/auth/auth.controller.ts`, `auth.service.ts`, `auth.module.ts`         |
-| 6   | JwtStrategy verifies tokens with `JWT_SECRET`; JwtAuthGuard extends `AuthGuard('jwt')` | `api/src/auth/jwt.strategy.ts`, `jwt-auth.guard.ts`                            |
-| 7   | `@Roles()` decorator and RolesGuard checking `req.user.role`                           | `api/src/auth/roles.decorator.ts`, `roles.guard.ts`                            |
-| 8   | `ValidationPipe({ whitelist: true })` and `enableCors()`                               | `api/src/main.ts`                                                              |
-| 9   | Postman collection with a request for every endpoint                                   | `docs/postman_collection.json`                                                 |
-
-The code for these files is copied in [Week 2 Files](#week-2-files) at the bottom of this README.
+| #   | Requirement                                                                            | File                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| --- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Full CRUD for Genre                                                                    | [genres.controller.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/genres/genres.controller.ts), [genres.service.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/genres/genres.service.ts), [genres.module.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/genres/genres.module.ts)                                                                                                                                                                                                                                                                                                                                                                                                            |
+| 2   | class-validator decorators on every Book field                                         | [create-book.dto.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/books/dto/create-book.dto.ts)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| 3   | `GET /books` reads `genreId`, `search`, `page`, `limit`; POST/PATCH/DELETE guarded     | [books.controller.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/books/books.controller.ts)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| 4   | Filter, search and pagination (`skip`/`take`)                                          | [books.service.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/books/books.service.ts)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| 5   | `POST /auth/register` and `POST /auth/login`, passwords hashed with bcrypt             | [auth.controller.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/auth/auth.controller.ts), [auth.service.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/auth/auth.service.ts), [auth.module.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/auth/auth.module.ts)                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| 6   | JwtStrategy verifies tokens with `JWT_SECRET`; JwtAuthGuard extends `AuthGuard('jwt')` | [jwt.strategy.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/auth/jwt.strategy.ts), [jwt-auth.guard.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/auth/jwt-auth.guard.ts)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| 7   | `@Roles()` decorator and RolesGuard checking `req.user.role`                           | [roles.decorator.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/auth/roles.decorator.ts), [roles.guard.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/auth/roles.guard.ts)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| 8   | `ValidationPipe({ whitelist: true })` and `enableCors()`                               | [main.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/main.ts)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| 9   | Postman collection with a request for every endpoint                                   | [postman_collection.json](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/docs/postman_collection.json)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| +   | Supporting files (DTOs and modules)                                                    | [register.dto.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/auth/dto/register.dto.ts), [login.dto.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/auth/dto/login.dto.ts), [update-book.dto.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/books/dto/update-book.dto.ts), [books.module.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/books/books.module.ts), [create-genre.dto.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/genres/dto/create-genre.dto.ts), [update-genre.dto.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/genres/dto/update-genre.dto.ts) |
 
 ### How to verify (Week 2)
 
@@ -81,6 +80,7 @@ Then, with Postman (or `curl`):
 ### Notes (Week 2)
 
 - **Roles.** Registration can never set a role. `whitelist: true` strips it, so new accounts are always `PATRON`. The only `LIBRARIAN` is created by the seed script, using credentials from `.env`.
+- **Tokens.** `POST /auth/login` issues the JWT (`{ sub, role }`, expires in 1 hour). `POST /auth/register` returns the new user (without the password hash), and the person then logs in to get a token.
 - **Secrets.** `JWT_SECRET` and the librarian credentials live only in `api/.env`, which is git-ignored. The app refuses to start if `JWT_SECRET` is missing.
 - **Guards.** Write routes use `@UseGuards(JwtAuthGuard, RolesGuard)` with `@Roles('LIBRARIAN')`. GET routes stay public. I also guarded the Genres write routes, which the assignment didn't require, so catalog changes follow one rule.
 - **Postman.** `docs/postman_collection.json` holds placeholders only: no tokens, and `<librarian-password>` instead of the real one.
@@ -471,9 +471,11 @@ SEED_LIBRARIAN_PASSWORD="change-me"
 
 ## Week 2 Files
 
-The real files are on the `main` branch under `api/src/`.
+The real files are on the `main` branch under `api/src/`. Each section links to the file on GitHub, followed by a copy of its code.
 
 ### api/src/main.ts
+
+[View file](https://github.com/Wycliffe-M/library-management-system/blob/main/api/src/main.ts)
 
 ```ts
 import { NestFactory } from "@nestjs/core";
@@ -490,6 +492,8 @@ void bootstrap();
 ```
 
 ### api/src/app.module.ts
+
+[View file](https://github.com/Wycliffe-M/library-management-system/blob/main/api/src/app.module.ts)
 
 ```ts
 import { Module } from "@nestjs/common";
@@ -516,6 +520,8 @@ export class AppModule {}
 ```
 
 ### api/src/auth/auth.module.ts
+
+[View file](https://github.com/Wycliffe-M/library-management-system/blob/main/api/src/auth/auth.module.ts)
 
 ```ts
 import { Module } from "@nestjs/common";
@@ -550,6 +556,8 @@ export class AuthModule {}
 
 ### api/src/auth/auth.controller.ts
 
+[View file](https://github.com/Wycliffe-M/library-management-system/blob/main/api/src/auth/auth.controller.ts)
+
 ```ts
 import { Body, Controller, Post } from "@nestjs/common";
 import { AuthService } from "./auth.service";
@@ -573,6 +581,8 @@ export class AuthController {
 ```
 
 ### api/src/auth/auth.service.ts
+
+[View file](https://github.com/Wycliffe-M/library-management-system/blob/main/api/src/auth/auth.service.ts)
 
 ```ts
 import {
@@ -659,6 +669,8 @@ export class AuthService {
 
 ### api/src/auth/jwt.strategy.ts
 
+[View file](https://github.com/Wycliffe-M/library-management-system/blob/main/api/src/auth/jwt.strategy.ts)
+
 ```ts
 import { Injectable } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
@@ -687,6 +699,8 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
 
 ### api/src/auth/jwt-auth.guard.ts
 
+[View file](https://github.com/Wycliffe-M/library-management-system/blob/main/api/src/auth/jwt-auth.guard.ts)
+
 ```ts
 import { Injectable } from "@nestjs/common";
 import { AuthGuard } from "@nestjs/passport";
@@ -697,6 +711,8 @@ export class JwtAuthGuard extends AuthGuard("jwt") {}
 
 ### api/src/auth/roles.decorator.ts
 
+[View file](https://github.com/Wycliffe-M/library-management-system/blob/main/api/src/auth/roles.decorator.ts)
+
 ```ts
 import { SetMetadata } from "@nestjs/common";
 
@@ -705,6 +721,8 @@ export const Roles = (...roles: string[]) => SetMetadata(ROLES_KEY, roles);
 ```
 
 ### api/src/auth/roles.guard.ts
+
+[View file](https://github.com/Wycliffe-M/library-management-system/blob/main/api/src/auth/roles.guard.ts)
 
 ```ts
 import { CanActivate, ExecutionContext, Injectable } from "@nestjs/common";
@@ -749,6 +767,8 @@ export class RolesGuard implements CanActivate {
 
 ### api/src/auth/dto/register.dto.ts
 
+[View file](https://github.com/Wycliffe-M/library-management-system/blob/main/api/src/auth/dto/register.dto.ts)
+
 ```ts
 import {
   IsString,
@@ -767,6 +787,8 @@ export class RegisterDto {
 
 ### api/src/auth/dto/login.dto.ts
 
+[View file](https://github.com/Wycliffe-M/library-management-system/blob/main/api/src/auth/dto/login.dto.ts)
+
 ```ts
 import { IsString, IsNotEmpty, IsEmail } from "class-validator";
 
@@ -777,6 +799,8 @@ export class LoginDto {
 ```
 
 ### api/src/books/books.controller.ts
+
+[View file](https://github.com/Wycliffe-M/library-management-system/blob/main/api/src/books/books.controller.ts)
 
 ```ts
 import {
@@ -846,6 +870,8 @@ export class BooksController {
 
 ### api/src/books/books.service.ts
 
+[View file](https://github.com/Wycliffe-M/library-management-system/blob/main/api/src/books/books.service.ts)
+
 ```ts
 import {
   Injectable,
@@ -878,298 +904,5 @@ export class BooksService {
           author: dto.author,
           isbn: dto.isbn,
           totalCopies: dto.totalCopies,
-          availableCopies: dto.totalCopies, // a new book is fully available
-          genreId: dto.genreId,
-        },
-      });
-    } catch (e) {
-      if (
-        e instanceof Prisma.PrismaClientKnownRequestError &&
-        e.code === "P2002"
-      ) {
-        throw new ConflictException("A book with this ISBN already exists");
-      }
-      throw e;
-    }
-  }
-
-  async findOne(id: number) {
-    const book = await this.prisma.book.findUnique({
-      where: { id },
-      include: { genre: true },
-    });
-    if (!book) throw new NotFoundException(`Book ${id} not found`);
-    return book;
-  }
-
-  async findAll(genreId?: number, search?: string, page = 1, limit = 10) {
-    // Guard against bad values: page is at least 1, limit is between 1 and 50
-    page = Math.max(1, page);
-    limit = Math.min(Math.max(1, limit), 50);
-
-    // Shared filter so both queries use exactly the same conditions
-    const where: Prisma.BookWhereInput = {
-      ...(genreId && { genreId }),
-      ...(search && {
-        OR: [
-          { title: { contains: search, mode: "insensitive" } },
-          { author: { contains: search, mode: "insensitive" } },
-        ],
-      }),
-    };
-
-    const [books, total] = await this.prisma.$transaction([
-      this.prisma.book.findMany({
-        where,
-        include: { genre: true },
-        skip: (page - 1) * limit,
-        take: limit,
-        orderBy: { id: "asc" }, // consistent ordering across pages
-      }),
-      this.prisma.book.count({ where }),
-    ]);
-
-    return {
-      data: books,
-      meta: {
-        total,
-        page,
-        limit,
-        totalPages: Math.ceil(total / limit),
-      },
-    };
-  }
-
-  async update(id: number, dto: UpdateBookDto) {
-    // 404 if the book doesn't exist, and gives us the current copy counts
-    const book = await this.findOne(id);
-
-    // genreId is optional on update, so only check it when it was sent
-    if (dto.genreId !== undefined) {
-      const genre = await this.prisma.genre.findUnique({
-        where: { id: dto.genreId },
-      });
-      if (!genre) {
-        throw new BadRequestException(`Genre ${dto.genreId} does not exist`);
-      }
-    }
-
-    const data: Prisma.BookUncheckedUpdateInput = { ...dto };
-
-    // Keep availableCopies in step with totalCopies
-    if (dto.totalCopies !== undefined) {
-      const diff = dto.totalCopies - book.totalCopies;
-      const newAvailable = book.availableCopies + diff;
-      if (newAvailable < 0) {
-        throw new BadRequestException(
-          "Cannot reduce totalCopies below the number of copies currently borrowed",
-        );
-      }
-      data.availableCopies = newAvailable;
-    }
-
-    try {
-      return await this.prisma.book.update({ where: { id }, data });
-    } catch (e) {
-      if (
-        e instanceof Prisma.PrismaClientKnownRequestError &&
-        e.code === "P2002"
-      ) {
-        throw new ConflictException("A book with this ISBN already exists");
-      }
-      throw e;
-    }
-  }
-
-  async remove(id: number) {
-    // 404 if the book doesn't exist
-    await this.findOne(id);
-
-    // TODO (Week 5): once borrow records exist, refuse to delete a book
-    // that is currently borrowed, as we did for genres with books.
-    return this.prisma.book.delete({ where: { id } });
-  }
-}
-```
-
-### api/src/books/dto/create-book.dto.ts
-
-```ts
-import { IsInt, IsString, Min, IsNotEmpty } from "class-validator";
-
-export class CreateBookDto {
-  @IsString() @IsNotEmpty() title: string;
-  @IsString() @IsNotEmpty() author: string;
-  @IsString() @IsNotEmpty() isbn: string;
-  @IsInt() @Min(1) totalCopies: number;
-  @IsInt() genreId: number;
-}
-```
-
-### api/src/genres/genres.controller.ts
-
-```ts
-import {
-  Controller,
-  Get,
-  Param,
-  ParseIntPipe,
-  Post,
-  Body,
-  Patch,
-  Delete,
-  UseGuards,
-} from "@nestjs/common";
-import { GenresService } from "./genres.service";
-import { CreateGenreDto } from "./dto/create-genre.dto";
-import { UpdateGenreDto } from "./dto/update-genre.dto";
-import { JwtAuthGuard } from "../auth/jwt-auth.guard";
-import { RolesGuard } from "../auth/roles.guard";
-import { Roles } from "../auth/roles.decorator";
-
-@Controller("genres")
-export class GenresController {
-  constructor(private genresService: GenresService) {}
-
-  @Get()
-  findAll() {
-    return this.genresService.findAll();
-  }
-
-  @Get(":id")
-  findOne(@Param("id", ParseIntPipe) id: number) {
-    return this.genresService.findOne(id);
-  }
-
-  @Post()
-  @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles("LIBRARIAN")
-  create(@Body() dto: CreateGenreDto) {
-    return this.genresService.create(dto);
-  }
-
-  @Patch(":id")
-  @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles("LIBRARIAN")
-  update(@Param("id", ParseIntPipe) id: number, @Body() dto: UpdateGenreDto) {
-    return this.genresService.update(id, dto);
-  }
-
-  @Delete(":id")
-  @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles("LIBRARIAN")
-  remove(@Param("id", ParseIntPipe) id: number) {
-    return this.genresService.remove(id);
-  }
-}
-```
-
-### api/src/genres/genres.module.ts
-
-```ts
-import { Module } from "@nestjs/common";
-import { GenresService } from "./genres.service";
-import { GenresController } from "./genres.controller";
-import { PrismaModule } from "../prisma/prisma.module";
-
-@Module({
-  imports: [PrismaModule],
-  providers: [GenresService],
-  controllers: [GenresController],
-})
-export class GenresModule {}
-```
-
-### api/src/genres/genres.service.ts
-
-```ts
-import {
-  Injectable,
-  NotFoundException,
-  ConflictException,
-} from "@nestjs/common";
-import { PrismaService } from "../prisma/prisma.service";
-import { CreateGenreDto } from "./dto/create-genre.dto";
-import { UpdateGenreDto } from "./dto/update-genre.dto";
-import { Prisma } from "@prisma/client";
-
-@Injectable()
-export class GenresService {
-  constructor(private prisma: PrismaService) {}
-
-  findAll() {
-    return this.prisma.genre.findMany();
-  }
-
-  async findOne(id: number) {
-    const genre = await this.prisma.genre.findUnique({ where: { id } });
-    if (!genre) throw new NotFoundException(`Genre ${id} not found`);
-    return genre;
-  }
-
-  async create(dto: CreateGenreDto) {
-    try {
-      return await this.prisma.genre.create({ data: dto });
-    } catch (e) {
-      if (
-        e instanceof Prisma.PrismaClientKnownRequestError &&
-        e.code === "P2002"
-      ) {
-        throw new ConflictException("Genre name or slug already exists");
-      }
-      throw e;
-    }
-  }
-
-  async update(id: number, dto: UpdateGenreDto) {
-    // Reuse findOne(id) to verify the record exists and throw a 404 if not
-    await this.findOne(id);
-
-    // Intercept Prisma unique constraint violations
-    try {
-      return await this.prisma.genre.update({
-        where: { id },
-        data: dto,
-      });
-    } catch (e) {
-      if (
-        e instanceof Prisma.PrismaClientKnownRequestError &&
-        e.code === "P2002"
-      ) {
-        throw new ConflictException(
-          "A genre with this name or slug already exists.",
-        );
-      }
-      throw e;
-    }
-  }
-
-  async remove(id: number) {
-    // 404 if the genre doesn't exist
-    await this.findOne(id);
-
-    // Refuse to delete a genre that still has books pointing at it
-    const bookCount = await this.prisma.book.count({
-      where: { genreId: id },
-    });
-    if (bookCount > 0) {
-      throw new ConflictException(
-        `Cannot delete genre ${id}: it still has ${bookCount} book(s).`,
-      );
-    }
-
-    return this.prisma.genre.delete({ where: { id } });
-  }
-}
-```
-
-### api/src/genres/dto/create-genre.dto.ts
-
-```ts
-import { IsString, IsNotEmpty } from "class-validator";
-
-export class CreateGenreDto {
-  @IsString() @IsNotEmpty() name: string;
-  @IsString() @IsNotEmpty() slug: string;
-}
+          availableCopies:
 ```
