@@ -2,6 +2,78 @@
 
 A full-stack library management system built with React and NestJS.
 
+## Week 3 Assignment Verification
+
+All Week 3 files are committed on the `main` branch, inside `client/`. Every file in the table below is a direct link. The React app talks to the Week 2 API (`api/`) and needs it running.
+
+```
+library-management-system/
+├── README.md
+├── api/                               <- Week 1-2 backend (unchanged)
+└── client/
+    ├── .env                           <- VITE_API_URL=http://localhost:3000
+    ├── index.html
+    ├── package.json
+    ├── vite.config.js                 <- react() and tailwindcss() plugins
+    └── src/
+        ├── main.jsx                   <- BrowserRouter around App
+        ├── App.jsx                    <- routes for / and /books/:id
+        ├── index.css                  <- @import "tailwindcss"
+        ├── pages/
+        │   ├── HomePage.jsx           <- holds search and genreId state
+        │   └── BookDetail.jsx         <- useParams(), GET /books/:id
+        └── components/
+            ├── BookGrid.jsx           <- GET /books, loading/error/empty states
+            ├── BookCard.jsx           <- one book, links to /books/:id
+            └── SearchBar.jsx          <- 400ms debounce, setTimeout + cleanup
+```
+
+| #   | Requirement                                                                     | File                                                                                                                                       |
+| --- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | Wraps `<App />` in `<BrowserRouter>`                                            | [main.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/main.jsx)                                |
+| 2   | Defines routes for `/` and `/books/:id`                                         | [App.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/App.jsx)                                  |
+| 3   | Renders BookGrid, SearchBar and a genre filter, holding the shared filter state | [HomePage.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/pages/HomePage.jsx)                  |
+| 4   | Fetches `GET /books` with `genreId`/`search` params; loading, error, empty      | [BookGrid.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/components/BookGrid.jsx)             |
+| 5   | Renders one book; mapped with `key={book.id}` in BookGrid                       | [BookCard.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/components/BookCard.jsx)             |
+| 6   | Debounces input (`setTimeout` + cleanup) before calling `onSearch`              | [SearchBar.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/components/SearchBar.jsx)           |
+| 7   | Reads `id` from `useParams()` and fetches `GET /books/:id`                      | [BookDetail.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/pages/BookDetail.jsx)              |
+| 8   | Defines `VITE_API_URL` pointing at the NestJS backend                           | [.env](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/.env)                                            |
+
+### How to verify (Week 3)
+
+Terminal 1 (the API, see Week 2 above for its `.env` setup):
+
+```bash
+cd api
+npm run start:dev
+```
+
+Terminal 2 (the client):
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173/`, then:
+
+1. The home page lists all 16 books in a responsive grid.
+2. Choosing a genre (for example Mystery) shows only that genre's books (4 for Mystery).
+3. Typing in the search box filters by title or author. For example, "le guin" returns 2 books. The DevTools Network tab shows one request per pause in typing (400ms), not one per keystroke.
+4. A search with no matches (for example `zzzz`) shows "No books found."
+5. Clicking a card opens `/books/:id` with the full details. `/books/9999` shows "Book not found." and `/books/abc` shows "Could not load this book."
+6. With the API stopped, the home page shows an error message instead of crashing.
+
+### Notes (Week 3)
+
+- **API shape.** `GET /books` returns `{ data, meta }`, so BookGrid reads `res.data.data`. `GET /genres` returns a plain array.
+- **Page size.** The API returns 10 books per page by default, so BookGrid asks for `limit=50` (the API's maximum) to show the whole catalog. Real pagination is not built yet.
+- **Loading state.** `loading` is derived by comparing the stored result's key with the current request, not set inside the effect. A cleanup flag (`ignore`) discards responses that arrive after the search or the id has changed, so an old response can't overwrite a newer one.
+- **Lint.** `npm run lint` reports one warning in SearchBar (`onSearch` is not in the effect's dependency array). This is deliberate, because the debounce pattern depends on `[query]`.
+- **`client/.env` is committed on purpose.** It holds only the public API address `VITE_API_URL`, which Vite bakes into the browser bundle anyway. No secrets belong in this file. The API's `.env` stays git-ignored.
+- **Not done:** the optional stretch tasks (sort control, skeleton loading).
+
 ## Week 2 Assignment Verification
 
 All Week 2 files are committed on the `main` branch, inside `api/` (plus `docs/` at the repo root). Every file in the table below is a direct link, and the full code of each one is copied under [Week 2 Files](#week-2-files) at the bottom of this README.
