@@ -20,24 +20,27 @@ library-management-system/
         ├── App.jsx                    <- routes for / and /books/:id
         ├── index.css                  <- @import "tailwindcss"
         ├── pages/
-        │   ├── HomePage.jsx           <- holds search and genreId state
+        │   ├── HomePage.jsx           <- holds search, genreId and sort state
         │   └── BookDetail.jsx         <- useParams(), GET /books/:id
         └── components/
-            ├── BookGrid.jsx           <- GET /books, loading/error/empty states
+            ├── BookGrid.jsx           <- GET /books, skeleton/error/empty states, sorting
             ├── BookCard.jsx           <- one book, links to /books/:id
+            ├── BookCardSkeleton.jsx   <- grey placeholder card shown while loading
             └── SearchBar.jsx          <- 400ms debounce, setTimeout + cleanup
 ```
 
-| #   | Requirement                                                                     | File                                                                                                                                       |
-| --- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1   | Wraps `<App />` in `<BrowserRouter>`                                            | [main.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/main.jsx)                                |
-| 2   | Defines routes for `/` and `/books/:id`                                         | [App.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/App.jsx)                                  |
-| 3   | Renders BookGrid, SearchBar and a genre filter, holding the shared filter state | [HomePage.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/pages/HomePage.jsx)                  |
-| 4   | Fetches `GET /books` with `genreId`/`search` params; loading, error, empty      | [BookGrid.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/components/BookGrid.jsx)             |
-| 5   | Renders one book; mapped with `key={book.id}` in BookGrid                       | [BookCard.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/components/BookCard.jsx)             |
-| 6   | Debounces input (`setTimeout` + cleanup) before calling `onSearch`              | [SearchBar.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/components/SearchBar.jsx)           |
-| 7   | Reads `id` from `useParams()` and fetches `GET /books/:id`                      | [BookDetail.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/pages/BookDetail.jsx)              |
-| 8   | Defines `VITE_API_URL` pointing at the NestJS backend                           | [.env](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/.env)                                            |
+| #   | Requirement                                                                     | File                                                                                                                                                                                                                                                                                   |
+| --- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Wraps `<App />` in `<BrowserRouter>`                                            | [main.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/main.jsx)                                                                                                                                                                            |
+| 2   | Defines routes for `/` and `/books/:id`                                         | [App.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/App.jsx)                                                                                                                                                                              |
+| 3   | Renders BookGrid, SearchBar and a genre filter, holding the shared filter state | [HomePage.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/pages/HomePage.jsx)                                                                                                                                                              |
+| 4   | Fetches `GET /books` with `genreId`/`search` params; loading, error, empty      | [BookGrid.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/components/BookGrid.jsx)                                                                                                                                                         |
+| 5   | Renders one book; mapped with `key={book.id}` in BookGrid                       | [BookCard.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/components/BookCard.jsx)                                                                                                                                                         |
+| 6   | Debounces input (`setTimeout` + cleanup) before calling `onSearch`              | [SearchBar.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/components/SearchBar.jsx)                                                                                                                                                       |
+| 7   | Reads `id` from `useParams()` and fetches `GET /books/:id`                      | [BookDetail.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/pages/BookDetail.jsx)                                                                                                                                                          |
+| 8   | Defines `VITE_API_URL` pointing at the NestJS backend                           | [.env](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/.env)                                                                                                                                                                                        |
+| +   | Stretch: skeleton-loading UI instead of a plain "Loading..." message            | [BookCardSkeleton.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/components/BookCardSkeleton.jsx), used in [BookGrid.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/components/BookGrid.jsx) |
+| +   | Stretch: sort control (by title or author)                                      | [HomePage.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/pages/HomePage.jsx) (the control), [BookGrid.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/components/BookGrid.jsx) (the sorting)  |
 
 ### How to verify (Week 3)
 
@@ -64,6 +67,8 @@ Open `http://localhost:5173/`, then:
 4. A search with no matches (for example `zzzz`) shows "No books found."
 5. Clicking a card opens `/books/:id` with the full details. `/books/9999` shows "Book not found." and `/books/abc` shows "Could not load this book."
 6. With the API stopped, the home page shows an error message instead of crashing.
+7. Choosing "Sort by title (A-Z)" or "Sort by author (A-Z)" reorders the visible books. It works together with the search and the genre filter and doesn't send a new request.
+8. With the browser's network throttled to "Slow 4G" (DevTools, Network tab), six grey pulsing placeholder cards appear while books load, instead of a plain "Loading..." line.
 
 ### Notes (Week 3)
 
@@ -72,7 +77,7 @@ Open `http://localhost:5173/`, then:
 - **Loading state.** `loading` is derived by comparing the stored result's key with the current request, not set inside the effect. A cleanup flag (`ignore`) discards responses that arrive after the search or the id has changed, so an old response can't overwrite a newer one.
 - **Lint.** `npm run lint` reports one warning in SearchBar (`onSearch` is not in the effect's dependency array). This is deliberate, because the debounce pattern depends on `[query]`.
 - **`client/.env` is committed on purpose.** It holds only the public API address `VITE_API_URL`, which Vite bakes into the browser bundle anyway. No secrets belong in this file. The API's `.env` stays git-ignored.
-- **Not done:** the optional stretch tasks (sort control, skeleton loading).
+- **Stretch tasks done.** Skeleton loading (`BookCardSkeleton`, six placeholders shown while a request is in flight) and a sort control. Sorting happens in the browser, because the API has no sort parameter and Week 2's code is under review. It covers the whole catalog only because BookGrid fetches `limit=50`. If the catalog outgrew that, sorting would need to move to the API.
 
 ## Week 2 Assignment Verification
 
