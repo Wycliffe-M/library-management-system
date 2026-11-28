@@ -6,6 +6,7 @@ import BookGrid from "../components/BookGrid.jsx";
 function HomePage() {
   const [search, setSearch] = useState("");
   const [genreId, setGenreId] = useState("");
+  const [sort, setSort] = useState("");
   const [genres, setGenres] = useState([]);
 
   useEffect(() => {
@@ -13,7 +14,7 @@ function HomePage() {
       .get(`${import.meta.env.VITE_API_URL}/genres`)
       .then((res) => {
         const sortedGenres = [...res.data].sort((a, b) =>
-          a.name.localeCompare(b.name),
+          a.name.localeCompare(b.name)
         );
         setGenres(sortedGenres);
       })
@@ -38,9 +39,19 @@ function HomePage() {
             </option>
           ))}
         </select>
+        <select
+          value={sort}
+          onChange={(e) => setSort(e.target.value)}
+          aria-label="Sort books"
+          className="rounded-lg border border-gray-300 px-4 py-2"
+        >
+          <option value="">Default order</option>
+          <option value="title">Sort by title (A-Z)</option>
+          <option value="author">Sort by author (A-Z)</option>
+        </select>
       </div>
 
-      <BookGrid search={search} genreId={genreId} />
+      <BookGrid search={search} genreId={genreId} sort={sort} />
     </main>
   );
 }
