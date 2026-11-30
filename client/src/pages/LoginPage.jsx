@@ -1,6 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 
 export default function LoginPage() {
@@ -10,6 +10,8 @@ export default function LoginPage() {
 
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const from = location.state?.from?.pathname || "/";
 
   function handleChange(e) {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -26,7 +28,7 @@ export default function LoginPage() {
         formData,
       );
       login(res.data.access_token);
-      navigate("/");
+      navigate(from, { replace: true });
     } catch (err) {
       const status = err.response?.status;
       if (status === 401) {
