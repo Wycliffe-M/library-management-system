@@ -1,10 +1,11 @@
 import { Routes, Route } from "react-router-dom";
 import HomePage from "./pages/HomePage.jsx";
 import BookDetail from "./pages/BookDetail.jsx";
-import { ReadingListProvider } from "./context/ReadingListContext.jsx";
-import Navbar from "./components/Navbar.jsx";
 import ReadingListPage from "./pages/ReadingListPage.jsx";
+import LoginPage from "./pages/LoginPage.jsx";
+import Navbar from "./components/Navbar.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
+import { ReadingListProvider } from "./context/ReadingListContext.jsx";
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/books/:id" element={<BookDetail />} />
           <Route path="/reading-list" element={<ReadingListPage />} />
+          <Route path="/login" element={<LoginPage />} />
         </Routes>
       </ReadingListProvider>
     </AuthProvider>
