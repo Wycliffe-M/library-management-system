@@ -3,10 +3,12 @@ import HomePage from "./pages/HomePage.jsx";
 import BookDetail from "./pages/BookDetail.jsx";
 import ReadingListPage from "./pages/ReadingListPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
+import RegisterPage from "./pages/RegisterPage.jsx";
+import SpaceBookingPage from "./pages/SpaceBookingPage.jsx";
 import Navbar from "./components/Navbar.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
 import { ReadingListProvider } from "./context/ReadingListContext.jsx";
-import RegisterPage from "./pages/RegisterPage.jsx";
 
 function App() {
   return (
@@ -19,6 +21,14 @@ function App() {
           <Route path="/reading-list" element={<ReadingListPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
+          <Route
+            path="/book-space"
+            element={
+              <ProtectedRoute>
+                <SpaceBookingPage />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
       </ReadingListProvider>
     </AuthProvider>

@@ -17,6 +17,12 @@ export default function Navbar() {
         </Link>
         <div className="flex items-center gap-4">
           <Link
+            to="/book-space"
+            className="text-sm font-medium text-gray-700 hover:text-gray-900"
+          >
+            Book a Space
+          </Link>
+          <Link
             to="/reading-list"
             className="text-sm font-medium text-gray-700 hover:text-gray-900"
           >
