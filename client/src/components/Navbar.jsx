@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import { useReadingList } from "../context/ReadingListContext.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
 
 export default function Navbar() {
   const { readingList } = useReadingList();
+  const { isAuthenticated, logout } = useAuth();
 
   return (
     <nav
@@ -13,12 +15,30 @@ export default function Navbar() {
         <Link to="/" className="text-xl font-bold text-gray-900">
           Library
         </Link>
-        <Link
-          to="/reading-list"
-          className="text-sm font-medium text-gray-700 hover:text-gray-900"
-        >
-          Reading List ({readingList.length})
-        </Link>
+        <div className="flex items-center gap-4">
+          <Link
+            to="/reading-list"
+            className="text-sm font-medium text-gray-700 hover:text-gray-900"
+          >
+            Reading List ({readingList.length})
+          </Link>
+          {isAuthenticated ? (
+            <button
+              type="button"
+              onClick={logout}
+              className="text-sm font-medium text-gray-700 hover:text-gray-900"
+            >
+              Logout
+            </button>
+          ) : (
+            <Link
+              to="/login"
+              className="text-sm font-medium text-gray-700 hover:text-gray-900"
+            >
+              Login
+            </Link>
+          )}
+        </div>
       </div>
     </nav>
   );
