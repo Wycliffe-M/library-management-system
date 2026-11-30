@@ -2,6 +2,68 @@
 
 A full-stack library management system built with React and NestJS.
 
+## Week 4 Assignment Verification
+
+Week 4 adds the state layer to the React app in `client/`: a reading list saved in `localStorage`, Login and Register pages, a protected route, and a study-space booking form. The app talks to the Week 2 API (`api/`) and needs it running. Every file in the table below is a direct link.
+
+```
+library-management-system/
+├── README.md
+├── api/                               <- Week 1-2 backend (unchanged)
+└── client/
+    └── src/
+        ├── App.jsx                    <- wraps routes in AuthProvider and ReadingListProvider; adds 4 routes
+        ├── context/
+        │   ├── ReadingListContext.jsx <- reducer (ADD_BOOK, REMOVE_BOOK, CLEAR_LIST) + localStorage
+        │   └── AuthContext.jsx        <- holds the JWT in state, saves it to localStorage
+        ├── components/
+        │   ├── Navbar.jsx             <- reading list count, Book a Space, Login/Logout
+        │   ├── ProtectedRoute.jsx     <- redirects to /login when there is no token
+        │   ├── BookCard.jsx           <- Week 3 file, now with an add/remove button
+        │   └── SearchBar.jsx          <- Week 3 file, now with an aria-label
+        └── pages/
+            ├── LoginPage.jsx          <- POST /auth/login
+            ├── RegisterPage.jsx       <- POST /auth/register
+            ├── ReadingListPage.jsx    <- /reading-list: remove, clear, empty state
+            └── SpaceBookingPage.jsx   <- /book-space: controlled booking form
+```
+
+| #   | Requirement                                                                                                             | File                                                                                                                                                                                                                                                                                              |
+| --- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Reducer handling `ADD_BOOK`, `REMOVE_BOOK`, `CLEAR_LIST`; restored from and saved to `localStorage`                     | [ReadingListContext.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/context/ReadingListContext.jsx)                                                                                                                                                   |
+| 2   | Wraps its routes in `<ReadingListProvider>`                                                                             | [App.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/App.jsx)                                                                                                                                                                                         |
+| 3   | Controlled login form posting to `/auth/login`; the returned JWT is passed to `login(...)`                              | [LoginPage.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/pages/LoginPage.jsx)                                                                                                                                                                       |
+| 4   | Controlled register form posting to `/auth/register` (`name`, `email`, `password`)                                      | [RegisterPage.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/pages/RegisterPage.jsx)                                                                                                                                                                 |
+| 5   | The JWT is stored in `localStorage`: `login(token)` sets state, and an effect runs `localStorage.setItem("token", ...)` | [AuthContext.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/context/AuthContext.jsx) (the write), used by [LoginPage.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/pages/LoginPage.jsx)                |
+| 6   | Redirects to `/login` when there is no token; otherwise renders its children                                            | [ProtectedRoute.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/components/ProtectedRoute.jsx), used in [App.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/App.jsx) for `/book-space`                   |
+| 7   | Controlled form with a space dropdown and date, start time and end time inputs                                          | [SpaceBookingPage.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/pages/SpaceBookingPage.jsx)                                                                                                                                                         |
+| 8   | Displays the current reading list count from `ReadingListContext`                                                       | [Navbar.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/components/Navbar.jsx)                                                                                                                                                                        |
+| +   | Extra: add/remove button on each book card                                                                              | [BookCard.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/components/BookCard.jsx)                                                                                                                                                                    |
+| +   | Extra: reading list page with remove, clear (with confirmation) and an empty state                                      | [ReadingListPage.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/pages/ReadingListPage.jsx)                                                                                                                                                           |
+| +   | Extra: after login, the user returns to the page they were redirected from                                              | [ProtectedRoute.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/components/ProtectedRoute.jsx) (sends `from`), [LoginPage.jsx](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/client/src/pages/LoginPage.jsx) (reads it) |
+
+### How to verify (Week 4)
+
+Start the API and the client as in Week 3 (`cd api` then `npm run start:dev`, and `cd client` then `npm run dev`). Open `http://localhost:5173/`, then:
+
+1. Each book card has an **Add to reading list** button. Clicking it does not open the book. The button changes to **Remove** and the nav shows **Reading List (1)**.
+2. Refresh the page. The count and the **Remove** buttons are still there. DevTools, Application, Local Storage shows a `readingList` key.
+3. Click **Reading List** in the nav. The saved books are listed. **Remove** drops one. **Clear list** asks for confirmation: Cancel keeps the books and OK empties the list and shows the empty message.
+4. Open `/register`. A new email creates an account and lands on `/login`. Registering the same email again shows "That email is already registered." A password under 8 characters is blocked by the browser.
+5. Log in with a wrong password to see "Invalid email or password." Then log in correctly: the home page opens, the nav shows **Logout**, and Local Storage has a `token` key.
+6. Click **Logout**. The nav shows **Login** again and the `token` key is gone.
+7. While logged out, open `/book-space` directly. It redirects to `/login`. After logging in, you land on `/book-space`, not on the home page.
+8. On `/book-space`, an end time before the start time shows an error. A past date is blocked. A valid choice shows a confirmation that nothing has been saved yet.
+
+### Notes (Week 4)
+
+- **JWT storage.** `LoginPage.jsx` only calls `login(res.data.access_token)`. The `localStorage` write lives in `AuthContext.jsx`, in one effect that saves the token when it exists and removes it when it doesn't. Keeping the token in React state means the Navbar and `ProtectedRoute` update the moment someone logs in or out. `localStorage` is what the assignment asks for. A token there can be read by any script on the page, so the real defence is avoiding XSS.
+- **Frontend protection is only a convenience.** `ProtectedRoute` hides the page. The API's `JwtAuthGuard` is the actual security boundary, because anyone can call the API directly.
+- **Reading list data.** It is saved per browser in `localStorage` under `readingList`. A book is saved as a snapshot, so the reading list page shows title, author and genre but not availability, which can go stale. Duplicates are rejected inside the reducer.
+- **Booking form.** The spaces in the dropdown are placeholders, and submitting does not call an API. The booking endpoint comes in Week 5. The form checks the fields, that the end time is after the start time, and that the date is not in the past.
+- **Lint.** `npm run lint` still reports one deliberate warning in `SearchBar.jsx`. The context files carry one `eslint-disable` comment each for the Fast Refresh rule, because the hook belongs next to its context.
+- **Stretch task not done.** Merging a guest's reading list into their account on login. Logging out keeps the reading list.
+
 ## Week 3 Assignment Verification
 
 All Week 3 files are committed on the `main` branch, inside `client/`. Every file in the table below is a direct link. The React app talks to the Week 2 API (`api/`) and needs it running.
@@ -77,7 +139,8 @@ Open `http://localhost:5173/`, then:
 - **Loading state.** `loading` is derived by comparing the stored result's key with the current request, not set inside the effect. A cleanup flag (`ignore`) discards responses that arrive after the search or the id has changed, so an old response can't overwrite a newer one.
 - **Lint.** `npm run lint` reports one warning in SearchBar (`onSearch` is not in the effect's dependency array). This is deliberate, because the debounce pattern depends on `[query]`.
 - **`client/.env` is committed on purpose.** It holds only the public API address `VITE_API_URL`, which Vite bakes into the browser bundle anyway. No secrets belong in this file. The API's `.env` stays git-ignored.
-- **Stretch tasks done.** Skeleton loading (`BookCardSkeleton`, six placeholders shown while a request is in flight) and a sort control. Sorting happens in the browser, because the API has no sort parameter and Week 2's code is under review. It covers the whole catalog only because BookGrid fetches `limit=50`. If the catalog outgrew that, sorting would need to move to the API.
+- **Stretch tasks done.** Skeleton loading (`BookCardSkeleton`, six placeholders shown while a request is in flight) and a sort control. Sorting happens in the browser, because the API has no sort parameter. It covers the whole catalog only because BookGrid fetches `limit=50`. If the catalog outgrew that, sorting would need to move to the API.
+- **Changed in Week 4.** `App.jsx` gained the Week 4 routes and providers, `BookCard.jsx` gained an add/remove reading list button, and `SearchBar.jsx` gained an `aria-label`. All Week 3 requirements above are still met.
 
 ## Week 2 Assignment Verification
 
