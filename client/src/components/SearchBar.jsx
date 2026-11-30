@@ -14,6 +14,7 @@ function SearchBar({ onSearch }) {
   return (
     <input
       type="text"
+      aria-label="Search books by title or author"
       placeholder="Search by title or author..."
       value={query}
       onChange={(e) => setQuery(e.target.value)}
