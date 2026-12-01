@@ -64,4 +64,11 @@ export class BookingsService {
       },
     });
   }
+
+  findAll() {
+    return this.prisma.booking.findMany({
+      orderBy: [{ date: 'desc' }, { startTime: 'desc' }],
+      include: { space: { select: { name: true } } },
+    });
+  }
 }

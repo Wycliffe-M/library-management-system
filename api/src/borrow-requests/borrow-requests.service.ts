@@ -46,6 +46,12 @@ export class BorrowRequestsService {
     });
   }
 
+  findAll() {
+    return this.prisma.borrowRequest.findMany({
+      orderBy: { requestDate: 'desc' },
+    });
+  }
+
   async updateStatus(id: number, dto: UpdateBorrowRequestDto) {
     const request = await this.prisma.borrowRequest.findUnique({
       where: { id },

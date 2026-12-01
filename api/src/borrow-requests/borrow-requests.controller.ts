@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Get,
   Param,
   ParseIntPipe,
   Patch,
@@ -27,6 +28,13 @@ export class BorrowRequestsController {
   ) {
     const userId = req.user.userId;
     return this.borrowRequestsService.create(userId, dto);
+  }
+
+  @Get()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('LIBRARIAN')
+  findAll() {
+    return this.borrowRequestsService.findAll();
   }
 
   @Patch(':id')
