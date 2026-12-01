@@ -26,6 +26,12 @@ export class BookingsService {
       throw new BadRequestException('Invalid booking date');
     }
 
+    // Uses UTC calendar date; near UTC midnight, local and UTC dates can briefly differ.
+    const todayUtc = new Date().toISOString().slice(0, 10);
+    if (dto.date < todayUtc) {
+      throw new BadRequestException('Booking date cannot be in the past');
+    }
+
     const space = await this.prisma.space.findUnique({
       where: { id: dto.spaceId },
     });
