@@ -125,6 +125,12 @@ const books = [
   },
 ];
 
+const spaces = [
+  { name: 'Room A', capacity: 4 },
+  { name: 'Room B', capacity: 6 },
+  { name: 'Quiet Study Pod', capacity: 1 },
+];
+
 async function main() {
   // Create each genre (or reuse it if it already exists), and remember its id
   const genreIds: Record<string, number> = {};
@@ -153,6 +159,14 @@ async function main() {
     });
   }
 
+  // Seed the study spaces (name is not unique, so check before creating)
+  for (const s of spaces) {
+    const existing = await prisma.space.findFirst({ where: { name: s.name } });
+    if (!existing) {
+      await prisma.space.create({ data: s });
+    }
+  }
+
   // Seed one LIBRARIAN account. Credentials come from .env, never from code.
   const email = process.env.SEED_LIBRARIAN_EMAIL;
   const password = process.env.SEED_LIBRARIAN_PASSWORD;
@@ -174,7 +188,7 @@ async function main() {
   });
 
   console.log(
-    `Seeded ${genres.length} genres, ${books.length} books and 1 librarian.`,
+    `Seeded ${genres.length} genres, ${books.length} books, ${spaces.length} spaces and 1 librarian.`,
   );
 }
 
