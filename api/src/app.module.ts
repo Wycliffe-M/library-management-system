@@ -6,6 +6,7 @@ import { PrismaModule } from './prisma/prisma.module';
 import { GenresModule } from './genres/genres.module';
 import { BooksModule } from './books/books.module';
 import { AuthModule } from './auth/auth.module';
+import { BorrowRequestsModule } from './borrow-requests/borrow-requests.module';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { AuthModule } from './auth/auth.module';
     GenresModule,
     BooksModule,
     AuthModule,
+    BorrowRequestsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
