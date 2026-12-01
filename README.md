@@ -2,6 +2,71 @@
 
 A full-stack library management system built with React and NestJS.
 
+## Week 5 Assignment Verification
+
+Week 5 adds the transactional core to the NestJS API in `api/`: borrow requests with a status lifecycle, study-space bookings with a server-side conflict check, fines calculated on the server, and librarian-only management routes. Every file in the table below is a direct link.
+
+```
+library-management-system/
+├── README.md
+├── client/                                  <- unchanged this week
+└── api/
+    ├── prisma/
+    │   ├── schema.prisma                    <- adds BorrowStatus, BookingStatus, BorrowRequest, Space, Booking
+    │   ├── seed.ts                          <- now also seeds 3 study spaces
+    │   └── migrations/                      <- add_borrow_and_booking
+    └── src/
+        ├── borrow-requests/
+        │   ├── borrow-requests.controller.ts <- POST, GET (librarian), PATCH (librarian)
+        │   ├── borrow-requests.service.ts    <- create, findAll, updateStatus (transactions)
+        │   ├── borrow-requests.module.ts
+        │   ├── fine-calculator.ts            <- pure calculateFine(dueDate, returnDate, ratePerDay)
+        │   ├── fine-calculator.spec.ts       <- 4 passing Jest tests
+        │   └── dto/
+        │       ├── create-borrow-request.dto.ts
+        │       └── update-borrow-request.dto.ts
+        └── bookings/
+            ├── bookings.controller.ts        <- POST, GET (librarian)
+            ├── bookings.service.ts           <- conflict check with findFirst
+            ├── bookings.module.ts
+            └── dto/
+                └── create-booking.dto.ts
+```
+
+| #   | What the file must contain                                                                                  | File                                                                                                                                                                  |
+| --- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `BorrowStatus` and `BookingStatus` enums plus `BorrowRequest`, `Space` and `Booking` models, migrated       | [schema.prisma](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/prisma/schema.prisma)                                                 |
+| 2   | POST creates a request; PATCH (librarian-only) updates status                                               | [borrow-requests.controller.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/borrow-requests/borrow-requests.controller.ts)   |
+| 3   | Status transitions, stock updates in `$transaction`, `fineAmount` computed when returned                    | [borrow-requests.service.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/borrow-requests/borrow-requests.service.ts)         |
+| 4   | Module wiring (imports `PrismaModule`)                                                                      | [borrow-requests.module.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/borrow-requests/borrow-requests.module.ts)           |
+| 5   | Create DTO accepts only `bookId`                                                                            | [create-borrow-request.dto.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/borrow-requests/dto/create-borrow-request.dto.ts) |
+| 6   | Pure, typed `calculateFine(dueDate, returnDate, ratePerDay)`                                                | [fine-calculator.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/borrow-requests/fine-calculator.ts)                         |
+| 7   | Jest tests for on-time and late returns                                                                     | [fine-calculator.spec.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/borrow-requests/fine-calculator.spec.ts)               |
+| 8   | POST runs a `findFirst` conflict check and throws `ConflictException` on overlap                            | [bookings.service.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/bookings/bookings.service.ts)                               |
+| 9   | Bookings controller and module                                                                              | [bookings.controller.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/bookings/bookings.controller.ts)                         |
+| 10  | Booking DTO validates `spaceId`, `date` (`YYYY-MM-DD`), `startTime` and `endTime` (`HH:MM`)                 | [create-booking.dto.ts](https://raw.githubusercontent.com/Wycliffe-M/library-management-system/main/api/src/bookings/dto/create-booking.dto.ts)                       |
+
+### How to verify
+
+1. From `api/`, run `npx prisma db seed` (safe to repeat), then `npm run start:dev`. Run `npx jest` in a second terminal: 1 suite, 4 tests pass.
+2. Log in as a patron (register one first if needed). `POST /borrow-requests` with `{"bookId": 1}` returns 201, status `REQUESTED`, `fineAmount` 0. A missing token gives 401, an unknown book 404, a non-integer `bookId` 400.
+3. As the same patron, `PATCH /borrow-requests/:id` with `{"status": "APPROVED"}` returns 403.
+4. Log in as the librarian (credentials are in `api/.env`). PATCH the request to `APPROVED`, then `BORROWED`: `dueDate` is set 14 days ahead and the book's `availableCopies` drops by 1. PATCH to `RETURNED`: `returnDate` and `fineAmount` are set and `availableCopies` is restored. PATCH to `RETURNED` again returns 400.
+5. `POST /bookings` with `{"spaceId": 1, "date": "<a future date>", "startTime": "10:00", "endTime": "11:00"}` returns 201. Repeating it, or sending `10:30` to `11:30`, returns 409. `11:00` to `12:00` returns 201 (back-to-back is allowed).
+6. Validation: start after end gives 400, `2026-02-31` gives 400, a past date gives 400, `spaceId` 99 gives 404.
+7. `GET /borrow-requests` and `GET /bookings` return 200 with the librarian token, 403 with a patron token and 401 with none.
+
+### Notes
+
+- Routes use `/borrow-requests` and `/bookings`, with `@Roles('LIBRARIAN')` on the librarian-only methods, instead of separate `/admin/...` paths. The URL names the resource and the guards decide who may use it, as in `BooksController`.
+- The client sends only `bookId`. The server copies `bookTitle` and `bookAuthor` from the `Book` row and takes `userId` from the JWT, so none of them can be forged. Status, dates and `fineAmount` are server-controlled.
+- `dueDate` is set when a request becomes `BORROWED` (now plus 14 days), not at approval, so the loan period starts when the patron has the book.
+- Status changes follow an allowed-transitions map. `BORROWED` and `RETURNED` run inside `$transaction`: the status change is claimed first with a conditional `updateMany`, then stock changes, so a double click cannot take two copies and a failure rolls everything back.
+- Late-fine math is covered by the unit tests. The API checks above only exercise the on-time return, because the API cannot create a past `dueDate`.
+- The booking conflict check (`findFirst` then `create`) is not atomic, so two simultaneous requests for the same slot could both pass. A database exclusion constraint would close that gap.
+- A booking for an earlier time today is not rejected, and the past-date check uses the UTC date, so it can wrongly allow yesterday's date between 00:00 and 03:00 in Nairobi.
+- The three Nest-generated spec stubs were removed because they could not run under this Jest setup. Broader tests are planned for Week 6.
+
 ## Week 4 Assignment Verification
 
 Week 4 adds the state layer to the React app in `client/`: a reading list saved in `localStorage`, Login and Register pages, a protected route, and a study-space booking form. The app talks to the Week 2 API (`api/`) and needs it running. Every file in the table below is a direct link.
